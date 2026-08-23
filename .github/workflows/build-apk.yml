@@ -19,6 +19,9 @@ jobs:
           distribution: 'zulu'
           java-version: '11'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -30,8 +33,6 @@ jobs:
 
       - name: Build APK
         run: flutter build apk --release
-        env:
-          ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
 
       - name: Upload APK artifact
         if: success()
