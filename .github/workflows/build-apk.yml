@@ -31,7 +31,7 @@ jobs:
       - name: Build APK
         run: flutter build apk --release
         env:
-          ANDROID_HOME: /opt/android-sdk-linux
+          ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
 
       - name: Upload APK artifact
         if: success()
