@@ -10,41 +10,52 @@ class StatsWidget extends StatelessWidget {
     return Consumer<CatProvider>(
       builder: (context, catProvider, child) {
         return Card(
-          elevation: 4,
+          elevation: 8,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(20),
           ),
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Colors.white,
+                  Colors.pink.shade50,
+                ],
+              ),
+            ),
+            padding: const EdgeInsets.all(20.0),
             child: Column(
               children: [
                 const Text(
                   '📊 وضعیت گربه',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 20),
-                // Hunger Stat
+                const SizedBox(height: 25),
                 StatRow(
                   label: '🍖 گرسنگی',
                   value: catProvider.hunger,
                   color: Colors.orange,
+                  emoji: '😋',
                 ),
-                const SizedBox(height: 15),
-                // Energy Stat
+                const SizedBox(height: 18),
                 StatRow(
                   label: '⚡ انرژی',
                   value: catProvider.energy,
-                  color: Colors.yellow,
+                  color: Colors.amber,
+                  emoji: '🔋',
                 ),
-                const SizedBox(height: 15),
-                // Happiness Stat
+                const SizedBox(height: 18),
                 StatRow(
-                  label: '💕 شادی',
+                  label: '❤️ شادی',
                   value: catProvider.happiness,
                   color: Colors.red,
+                  emoji: '😻',
                 ),
               ],
             ),
@@ -59,12 +70,14 @@ class StatRow extends StatelessWidget {
   final String label;
   final int value;
   final Color color;
+  final String emoji;
 
   const StatRow({
     Key? key,
     required this.label,
     required this.value,
     required this.color,
+    required this.emoji,
   }) : super(key: key);
 
   @override
@@ -75,16 +88,38 @@ class StatRow extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: const TextStyle(fontSize: 14)),
-            Text('$value/100', style: const TextStyle(fontWeight: FontWeight.bold)),
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            Container(
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 6,
+              ),
+              child: Text(
+                '$value/100',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: color,
+                ),
+              ),
+            ),
           ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 10),
         ClipRRect(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           child: LinearProgressIndicator(
             value: value / 100,
-            minHeight: 8,
+            minHeight: 12,
             backgroundColor: Colors.grey.shade300,
             valueColor: AlwaysStoppedAnimation<Color>(color),
           ),

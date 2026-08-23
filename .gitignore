@@ -1,0 +1,13 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+cover/
+os/
+shared_preferences/
+.idea/
+.vscode/
+.DS_Store
+*.iml
+*.lock

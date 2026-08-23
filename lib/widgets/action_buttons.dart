@@ -15,57 +15,88 @@ class ActionButtons extends StatelessWidget {
               crossAxisCount: 2,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
+              mainAxisSpacing: 15,
+              crossAxisSpacing: 15,
               children: [
                 ActionButton(
                   icon: '🍽️',
                   label: 'غذا دادن',
-                  onPressed: () {
-                    catProvider.feed();
-                    _showMessage(context, 'غذا داده شد! 😸');
-                  },
+                  onPressed: catProvider.energy >= 20
+                      ? () {
+                          catProvider.feed();
+                          _showMessage(context, 'غذا داده شد! 😸');
+                        }
+                      : null,
                 ),
                 ActionButton(
                   icon: '🎮',
                   label: 'بازی کردن',
-                  onPressed: () {
-                    catProvider.play();
-                    _showMessage(context, 'خوب بازی کردید! 😻');
-                  },
+                  onPressed: catProvider.energy >= 30
+                      ? () {
+                          catProvider.play();
+                          _showMessage(context, 'خوب بازی کردید! 😻');
+                        }
+                      : null,
                 ),
                 ActionButton(
                   icon: '😴',
                   label: 'خواب دادن',
                   onPressed: () {
                     catProvider.sleep();
-                    _showMessage(context, 'گربه خواب رفت 😪');
+                    _showMessage(context, 'گربه خوابید 😴');
                   },
                 ),
                 ActionButton(
-                  icon: '🧘',
+                  icon: '🤚',
                   label: 'نوازش کردن',
                   onPressed: () {
                     catProvider.pet();
-                    _showMessage(context, 'گربه خوش‌حال شد! 💕');
+                    _showMessage(context, 'گربه خوشحال شد! 💕');
                   },
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
                 onPressed: () {
-                  catProvider.reset();
-                  _showMessage(context, 'بازی ریست شد! 🔄');
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Text('بازی رو ریست کنید؟'),
+                      content: const Text(
+                        'تمام داده‌ها حذف خواهند شد و بازی از نو شروع می‌شود.',
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text('لغو'),
+                        ),
+                        ElevatedButton(
+                          onPressed: () {
+                            catProvider.reset();
+                            Navigator.pop(context);
+                            _showMessage(context, 'بازی ریست شد! 🔄');
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.red.shade400,
+                          ),
+                          child: const Text('ریست کردن'),
+                        ),
+                      ],
+                    ),
+                  );
                 },
                 icon: const Icon(Icons.refresh),
                 label: const Text('ریست کردن'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red.shade400,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
               ),
             ),
@@ -80,6 +111,10 @@ class ActionButtons extends StatelessWidget {
       SnackBar(
         content: Text(message),
         duration: const Duration(seconds: 1),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
       ),
     );
   }
@@ -88,7 +123,7 @@ class ActionButtons extends StatelessWidget {
 class ActionButton extends StatelessWidget {
   final String icon;
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   const ActionButton({
     Key? key,
@@ -99,34 +134,66 @@ class ActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDisabled = onPressed == null;
     return InkWell(
       onTap: onPressed,
-      borderRadius: BorderRadius.circular(15),
+      borderRadius: BorderRadius.circular(18),
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.pink.shade100,
-          borderRadius: BorderRadius.circular(15),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: isDisabled
+                ? [Colors.grey.shade300, Colors.grey.shade200]
+                : [Colors.pink.shade100, Colors.pink.shade50],
+          ),
+          borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: Colors.pink.shade300,
+            color: isDisabled ? Colors.grey.shade400 : Colors.pink.shade300,
             width: 2,
           ),
+          boxShadow: isDisabled
+              ? []
+              : [
+                  BoxShadow(
+                    color: Colors.pink.withOpacity(0.2),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+          ),
+          color: isDisabled ? Colors.grey.shade100 : null,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               icon,
-              style: const TextStyle(fontSize: 40),
+              style: TextStyle(
+                fontSize: 45,
+                opacity: isDisabled ? 0.5 : 1.0,
+              ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             Text(
               label,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 12,
+              style: TextStyle(
+                fontSize: 13,
                 fontWeight: FontWeight.bold,
+                color: isDisabled ? Colors.grey.shade600 : Colors.black,
               ),
             ),
+            if (isDisabled) ...[const SizedBox(height: 4)],
+            if (isDisabled)
+              Text(
+                '⚠️ انرژی کم',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 10,
+                  color: Colors.red.shade600,
+                ),
+              ),
           ],
         ),
       ),

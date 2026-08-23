@@ -15,25 +15,42 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('🐱 Cute Cat App'),
+        title: const Text(
+          '🐱 اپ گربه کیوت',
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         centerTitle: true,
         elevation: 0,
+        backgroundColor: Colors.pink.shade400,
+        foregroundColor: Colors.white,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            const SizedBox(height: 20),
-            // Cat Display
-            const CatPetWidget(),
-            const SizedBox(height: 30),
-            // Stats
-            const StatsWidget(),
-            const SizedBox(height: 30),
-            // Action Buttons
-            const ActionButtons(),
-            const SizedBox(height: 20),
-          ],
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Colors.pink.shade50,
+              Colors.orange.shade50,
+            ],
+          ),
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              const SizedBox(height: 20),
+              const CatPetWidget(),
+              const SizedBox(height: 35),
+              const StatsWidget(),
+              const SizedBox(height: 35),
+              const ActionButtons(),
+              const SizedBox(height: 30),
+            ],
+          ),
         ),
       ),
     );
