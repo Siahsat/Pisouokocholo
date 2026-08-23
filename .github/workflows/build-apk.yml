@@ -31,13 +31,11 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Regenerate Flutter project
+      - name: Clean Flutter and Gradle
         run: |
-          cd ..
-          flutter create --platforms android temp_app
-          mkdir -p Pisouokocholo/android
-          cp -r temp_app/android/* Pisouokocholo/android/
-          cd Pisouokocholo
+          flutter clean
+          rm -rf ~/.gradle/caches
+          rm -rf build/
 
       - name: Build APK
         run: flutter build apk --release
