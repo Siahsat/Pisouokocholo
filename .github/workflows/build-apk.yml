@@ -35,7 +35,8 @@ jobs:
         run: |
           cd ..
           flutter create --platforms android temp_app
-          cp temp_app/android/* Pisouokocholo/android/ -r
+          mkdir -p Pisouokocholo/android
+          cp -r temp_app/android/* Pisouokocholo/android/
           cd Pisouokocholo
 
       - name: Build APK
