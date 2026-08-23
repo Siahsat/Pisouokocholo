@@ -28,12 +28,6 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Regenerate Android Gradle files
-        run: |
-          flutter clean
-          rm -rf android/
-          flutter create --platforms android .
-
       - name: Build APK
         run: flutter build apk --release
         env:
