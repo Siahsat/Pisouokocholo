@@ -161,7 +161,6 @@ class ActionButton extends StatelessWidget {
                     offset: const Offset(0, 4),
                   ),
                 ],
-          ),
           color: isDisabled ? Colors.grey.shade100 : null,
         ),
         child: Column(
@@ -171,7 +170,7 @@ class ActionButton extends StatelessWidget {
               icon,
               style: TextStyle(
                 fontSize: 45,
-                opacity: isDisabled ? 0.5 : 1.0,
+                color: Colors.black.withOpacity(isDisabled ? 0.5 : 1.0),
               ),
             ),
             const SizedBox(height: 10),
